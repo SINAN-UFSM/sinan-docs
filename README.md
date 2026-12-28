@@ -29,5 +29,10 @@ Detalhes que só interessam a um dos projetos ficam no repositório dele, para n
 - **Surgiu uma dúvida de regra:** registre em [Pendências](docs/pendencias.md) antes de implementar.
 - **Os preceptores decidiram:** preencha a decisão e a data na pendência e atualize os documentos afetados.
 - **Um PR mudou o comportamento do sistema:** atualize o requisito, a permissão ou o caso de uso correspondente.
-- **Diagramas:** são escritos em [Mermaid](https://mermaid.js.org/), dentro dos próprios arquivos, e o GitHub os exibe automaticamente.
+- **Diagramas:** são escritos em [Mermaid](https://mermaid.js.org/), dentro dos próprios arquivos, e o GitHub os exibe automaticamente. Ao criar ou alterar um:
+  - dê um título e explique no texto o que linhas, cores e símbolos significam, como recomenda o [C4 model](https://c4model.com/diagrams/notation);
+  - mostre só o que existe; o que falta vai para o texto ou para as pendências;
+  - agrupe os elementos em vez de ligar todos com todos;
+  - não use só a cor para diferenciar algo, e confira os temas claro e escuro;
+  - deixe livre o canto inferior direito, onde o GitHub põe os botões de zoom.
 - **Códigos (`RF01`, `RN01`, `P01`):** não são reaproveitados nem renumerados, para que possam ser citados em issues e PRs.

@@ -2,52 +2,56 @@
 
 ## Diagrama geral
 
-O diagrama mostra o que cada papel já consegue fazer hoje. Nas linhas tracejadas, o `user` tem o acesso, mas falta os preceptores decidirem se deve mantê-lo.
+O diagrama mostra o que cada papel já consegue fazer hoje:
+
+- **Linha:** o papel tem acesso a todos os casos do grupo.
+- **Seta "herda":** o `admin` pode tudo o que o `user` pode, além de cadastrar usuários.
+- **❓ e borda tracejada:** o `user` tem o acesso, mas falta os preceptores decidirem se deve mantê-lo.
 
 ```mermaid
+---
+title: Casos de uso do SINAN Web
+---
 flowchart LR
-    user(["👤 user<br/>profissional da unidade"])
-    admin(["👤 admin<br/>administrador"])
+    admin(["👤 admin"])
+    user(["👤 user"])
 
-    subgraph sistema["SINAN Web"]
+    subgraph acesso["Acesso"]
         uc01(["UC01 Entrar e sair"])
-        uc02(["UC02 Registrar notificação"])
-        uc03(["UC03 Consultar notificações"])
-        uc04(["UC04 Mudar a situação da notificação"])
-        uc05(["UC05 Consultar pacientes"])
-        uc06(["UC06 Cadastrar paciente"])
-        uc07(["UC07 Consultar unidades"])
-        uc08(["UC08 Cadastrar unidade"])
-        uc09(["UC09 Cadastrar usuário"])
+    end
+    subgraph notificacoes["Notificações"]
+        uc02(["UC02 Registrar"])
+        uc03(["UC03 Consultar"])
+        uc04(["UC04 Mudar a situação ❓"]):::decidir
+    end
+    subgraph pacientes["Pacientes"]
+        uc05(["UC05 Consultar"])
+        uc06(["UC06 Cadastrar ❓"]):::decidir
+    end
+    subgraph unidades["Unidades"]
+        uc07(["UC07 Consultar"])
+        uc08(["UC08 Cadastrar ❓"]):::decidir
+    end
+    subgraph acompanhamento["Acompanhamento"]
         uc10(["UC10 Ver o painel"])
-        uc11(["UC11 Ver relatórios"])
+        uc11(["UC11 Ver relatórios ❓"]):::decidir
+    end
+    subgraph usuarios["Usuários"]
+        uc09(["UC09 Cadastrar"])
     end
 
-    user --- uc01
-    user --- uc02
-    user --- uc03
-    user -.- uc04
-    user --- uc05
-    user -.- uc06
-    user --- uc07
-    user -.- uc08
-    user --- uc10
-    user -.- uc11
+    admin -->|herda| user
+    user --- acesso
+    user --- notificacoes
+    user --- pacientes
+    user --- unidades
+    user --- acompanhamento
+    admin ---- usuarios
 
-    uc01 --- admin
-    uc02 --- admin
-    uc03 --- admin
-    uc04 --- admin
-    uc05 --- admin
-    uc06 --- admin
-    uc07 --- admin
-    uc08 --- admin
-    uc09 --- admin
-    uc10 --- admin
-    uc11 --- admin
+    classDef decidir stroke:#d97706,stroke-width:3px,stroke-dasharray:6 4
 ```
 
-O UC02 pode incluir o UC06, quando o paciente ainda não está cadastrado. A descrição "profissional da unidade" é uma suposição: falta definir quem são as pessoas por trás de cada papel ([P01](pendencias.md#p01-perfis-de-acesso)).
+O UC06 também acontece dentro do UC02, quando o paciente ainda não está cadastrado (em UML, o UC06 *estende* o UC02). Falta definir quem são as pessoas por trás de cada papel ([P01](pendencias.md#p01-perfis-de-acesso)).
 
 A seguir, os casos que têm regras próprias. As consultas (UC03, UC05, UC07, UC10 e UC11) estão em [Requisitos](requisitos.md).
 
