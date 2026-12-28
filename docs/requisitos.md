@@ -15,7 +15,7 @@ Levantados a partir do código da `main` dos dois repositórios em 27/12/2026 (f
 | Código | O sistema deve permitir | Situação | Observações |
 |---|---|---|---|
 | RF01 | Entrar com e-mail e senha | ✅ | |
-| RF02 | Manter a sessão ativa durante o uso e sair | ✅ | O acesso é renovado automaticamente |
+| RF02 | Manter a sessão ativa durante o uso e sair | 🟡 | A renovação é automática. A saída apaga a sessão no navegador, mas não garante o cancelamento no servidor ([UC01](casos-de-uso.md#uc01-entrar-e-sair)) |
 | RF03 | Cadastrar usuários, com papel e unidade | ✅ | Só `admin` |
 | RF04 | Editar e excluir usuários | 🟡 | Só na API, sem tela. [P13](pendencias.md#p13-ciclo-de-vida-dos-usuários) |
 | RF05 | Listar usuários | ❔ | Não há tela nem endpoint |
@@ -59,7 +59,7 @@ Levantados a partir do código da `main` dos dois repositórios em 27/12/2026 (f
 | RN04 | O cadastro de paciente exige nome, CPF, cartão SUS, data e cidade de nascimento, telefone, gênero, raça/cor, escolaridade e endereço | Frontend e API |
 | RN05 | CPF e cartão SUS precisam ser válidos e não podem se repetir | API |
 | RN06 | A data de nascimento não pode ser futura nem ter mais de 120 anos | API |
-| RN07 | Campos da ficha podem se tornar obrigatórios conforme outra resposta, como a data do óbito | Frontend; na API, só para botulismo |
+| RN07 | Campos da ficha podem se tornar obrigatórios conforme outra resposta, como a data do óbito | Frontend. A API só tem uma regra desse tipo: no botulismo, a data da internação quando houve hospitalização |
 | RN08 | Só `admin` cadastra usuários e altera nome, papel ou unidade de alguém | Frontend (cadastro) e API |
 | RN09 | A senha tem ao menos 8 caracteres, com maiúscula, minúscula, número e símbolo | Frontend e API |
 | RN10 | Excluir unidade, paciente ou notificação apenas a desativa; excluir usuário apaga o registro | API |
@@ -70,9 +70,9 @@ As regras de preenchimento de cada ficha ainda precisam ser conferidas com as fi
 
 | Código | Requisito | Situação | Observações |
 |---|---|---|---|
-| RNF01 | Usar HTTPS em produção | ✅ | Configurado no nginx do backend |
+| RNF01 | Usar HTTPS em produção | 🟡 | Configurado na entrada da API. Falta confirmar no acesso ao frontend e no endereço da API que ele usa (`API_URL`) |
 | RNF02 | Guardar senhas só como hash | ✅ | bcrypt |
-| RNF03 | Limitar a duração da sessão | 🟡 | Expira após 7 dias sem uso. [P19](pendencias.md#p19-sessão-govbr-e-termos-de-uso) |
+| RNF03 | Limitar a duração da sessão | 🟡 | Há prazos técnicos, mas nenhum limite de inatividade definido. [P19](pendencias.md#p19-sessão-govbr-e-termos-de-uso) |
 | RNF04 | Restringir cada ação ao papel do usuário | 🟡 | [Papéis e permissões](papeis-e-permissoes.md) |
 | RNF05 | Interface em português do Brasil | 🟡 | Algumas mensagens da API aparecem em inglês |
 | RNF06 | Verificar tipos, estilo e build em cada PR | ✅ | Não há testes automatizados |

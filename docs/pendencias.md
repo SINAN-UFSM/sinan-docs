@@ -102,9 +102,9 @@ Estas travam trabalho em andamento:
 ### P09 Dados do cadastro de paciente
 
 - **Pergunta:** os campos e opções do cadastro atendem ao que as fichas pedem? A ficha pode ter dados diferentes do cadastro?
-- **Hoje:** o gênero é feminino, masculino ou outro, sem "ignorado"; o endereço é um único texto; nome da mãe, município e bairro não fazem parte do cadastro e são digitados de novo em cada ficha. Nome, CPF, nascimento e cartão SUS são copiados para a ficha, mas podem ser alterados nela sem mudar o cadastro.
-- **Opções:** seguir o bloco de identificação das fichas oficiais; ou manter o cadastro simples e deixar o restante em cada ficha.
-- **Impacto:** cadastro de pacientes e possibilidade de gerar relatórios por região.
+- **Hoje:** o gênero é feminino, masculino ou outro, sem "ignorado"; o endereço é um único texto; nome da mãe, município e bairro não fazem parte do cadastro e são digitados de novo em cada ficha. Nome, CPF, nascimento e cartão SUS são copiados para a ficha, mas podem ser alterados nela sem mudar o cadastro. Se a pessoa altera o nome e depois escolhe outro paciente, a alteração é mantida: a ficha fica com o nome de um e o CPF do outro.
+- **Opções:** para os campos, seguir o bloco de identificação das fichas oficiais ou manter o cadastro simples. Para as alterações na ficha, não permitir, permitir e descartar ao trocar de paciente, ou manter como está.
+- **Impacto:** cadastro de pacientes, relatórios por região e risco de misturar dados de duas pessoas.
 - **Decisão:** _pendente_
 
 ### P13 Ciclo de vida dos usuários
@@ -144,7 +144,7 @@ Estas travam trabalho em andamento:
 ### P12 Registro de autoria e acesso
 
 - **Pergunta:** o sistema precisa registrar quem criou, consultou ou alterou cada notificação e paciente?
-- **Hoje:** não registra. Só guarda as datas de criação e da última alteração.
+- **Hoje:** não registra. Só a data de criação é confiável: existe um campo para a data da última alteração (`updated_at`), mas ele não é atualizado quando o registro muda.
 - **Opções:** registrar só a autoria; autoria e alterações; ou também as consultas.
 - **Impacto:** o que não for registrado agora não poderá ser recuperado depois.
 - **Decisão:** _pendente_
@@ -167,7 +167,7 @@ Estas travam trabalho em andamento:
 ### P19 Sessão, gov.br e termos de uso
 
 - **Pergunta:** depois de quanto tempo sem uso a pessoa deve entrar de novo? O login com gov.br está no escopo? Quem fornece os termos de uso e a política de privacidade?
-- **Hoje:** a sessão só expira depois de 7 dias sem uso. O login é por e-mail e senha, e não há termos nem política de privacidade.
+- **Hoje:** não há limite de inatividade definido, só prazos técnicos. O acesso dura 15 minutos e é renovado sozinho durante o uso. Quem volta mais de 24 horas depois da última renovação precisa entrar de novo ao abrir uma página. No servidor, a renovação vale por 7 dias. O login é por e-mail e senha, e não há termos nem política de privacidade.
 - **Opções:** prazo curto, como 30 minutos, mais seguro em computador compartilhado; ou manter o prazo longo, mais cômodo.
 - **Impacto:** segurança dos dados e tela de login.
 - **Decisão:** _pendente_

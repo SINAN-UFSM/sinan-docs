@@ -27,7 +27,7 @@ flowchart LR
 ```
 
 - O navegador só fala com o frontend, que repassa as chamadas de `/api/v1` para a API.
-- A API é publicada em um servidor a cada mudança na `main`. O repositório do frontend não tem configuração de publicação.
+- A API é publicada em um servidor a cada mudança na `main`, com HTTPS no nginx. O repositório do frontend não tem configuração de publicação, então o HTTPS entre o navegador e o frontend ainda precisa ser confirmado.
 - Não há integração com outros sistemas.
 
 ## Criação de uma notificação
@@ -60,6 +60,7 @@ sequenceDiagram
 **Diferenças atuais que impedem esse fluxo:**
 
 - O frontend envia os campos em outro formato (`notification_type_slug`, `form_data`) do que a API espera (`notificationTypeSlug`, `specificFields`).
+- Os campos dentro da ficha também diferem, até no botulismo: o frontend usa nomes como `dt_death` e inclui os dados do paciente; a API espera `dtDeath` e recusa campos que não conhece. É preciso converter os nomes e retirar os dados do paciente.
 - A API só conhece a ficha de botulismo ([sinan-backend#17](https://github.com/SINAN-UFSM/sinan-backend/issues/17)).
 - O paciente novo é gravado antes da notificação. Se a notificação falhar, ele continua cadastrado.
 
@@ -96,3 +97,5 @@ stateDiagram-v2
 ```
 
 A API aceita qualquer texto como situação, mas só devolve notificações `ACTIVE`. Gravar nela uma situação do frontend, como `pending`, faria a notificação sumir das consultas.
+
+Além dos valores, a chamada é diferente: o frontend usa `PATCH /notifications/{id}/status`, que não existe na API. Ela só oferece `PATCH /notifications/{id}`, que exige também o `notificationTypeSlug`. Definir as situações, portanto, não basta para ligar os dois.

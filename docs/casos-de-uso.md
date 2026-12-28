@@ -2,7 +2,7 @@
 
 ## Diagrama geral
 
-Linha contínua: acesso claro hoje. Linha tracejada: acesso do `user` que depende de decisão dos preceptores.
+O diagrama mostra o que cada papel já consegue fazer hoje. Nas linhas tracejadas, o `user` tem o acesso, mas falta os preceptores decidirem se deve mantê-lo.
 
 ```mermaid
 flowchart LR
@@ -58,9 +58,10 @@ A seguir, os casos que têm regras próprias. As consultas (UC03, UC05, UC07, UC
 - **Fluxo:**
   1. Informa e-mail e senha.
   2. O sistema abre a página que ela tentava acessar ou o painel.
-  3. Ao sair, a sessão é encerrada.
+  3. Ao sair, a sessão é apagada do navegador na hora, e o sistema pede à API que cancele a renovação.
 - **Se algo falha:** com e-mail ou senha errados, o sistema mostra um erro sem dizer qual dos dois está incorreto.
-- **Em aberto:** recuperação de senha ([P13](pendencias.md#p13-ciclo-de-vida-dos-usuários)).
+- **Limitação atual:** a saída não espera a resposta da API. Se o pedido falhar, a renovação continua válida no servidor e ninguém é avisado. Mesmo quando dá certo, o token de acesso já emitido vale até expirar, em no máximo 15 minutos.
+- **Em aberto:** duração da sessão ([P19](pendencias.md#p19-sessão-govbr-e-termos-de-uso)) e recuperação de senha ([P13](pendencias.md#p13-ciclo-de-vida-dos-usuários)).
 
 ## UC02 Registrar notificação
 
@@ -79,7 +80,7 @@ A seguir, os casos que têm regras próprias. As consultas (UC03, UC05, UC07, UC
 
 ## UC04 Mudar a situação da notificação
 
-- **Quem:** `admin`. Para `user`, a definir ([P03](pendencias.md#p03-edição-e-exclusão-de-notificações)).
+- **Quem:** hoje, `user` e `admin`. Falta decidir se o `user` deve poder ([P03](pendencias.md#p03-edição-e-exclusão-de-notificações)).
 - **Fluxo:**
   1. Abre a notificação.
   2. Escolhe uma das ações disponíveis: enviar para análise, finalizar, voltar para pendente ou reabrir.
@@ -87,7 +88,7 @@ A seguir, os casos que têm regras próprias. As consultas (UC03, UC05, UC07, UC
 
 ## UC06 Cadastrar paciente
 
-- **Quem:** `admin`. Para `user`, a definir ([P02](pendencias.md#p02-cadastro-de-paciente-durante-a-notificação)).
+- **Quem:** hoje, `user` e `admin`. Falta decidir se o `user` deve poder ([P02](pendencias.md#p02-cadastro-de-paciente-durante-a-notificação)).
 - **Fluxo:**
   1. Preenche os dez campos obrigatórios (RN04).
   2. O sistema valida CPF, cartão SUS e data de nascimento e cadastra o paciente.
@@ -96,7 +97,7 @@ A seguir, os casos que têm regras próprias. As consultas (UC03, UC05, UC07, UC
 
 ## UC08 Cadastrar unidade
 
-- **Quem:** `admin`. Para `user`, a definir ([P01](pendencias.md#p01-perfis-de-acesso)).
+- **Quem:** hoje, `user` e `admin`. Falta decidir se o `user` deve poder ([P01](pendencias.md#p01-perfis-de-acesso)).
 - **Fluxo:** informa nome, cidade e estado. A unidade fica ativa e disponível para notificações.
 - **Em aberto:** identificação oficial da unidade ([P14](pendencias.md#p14-cadastro-de-unidades)).
 
