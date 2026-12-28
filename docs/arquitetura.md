@@ -86,12 +86,8 @@ O frontend e a API usam conjuntos diferentes, e nenhum foi validado ([P05](pende
 ```mermaid
 ---
 title: Situações no frontend
-config:
-  state:
-    rankSpacing: 35
 ---
 stateDiagram-v2
-    direction LR
     state "Pendente<br/>pending" as pending
     state "Em análise<br/>in_review" as in_review
     state "Resolvida<br/>resolved" as resolved

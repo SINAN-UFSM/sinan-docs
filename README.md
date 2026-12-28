@@ -33,6 +33,6 @@ Detalhes que só interessam a um dos projetos ficam no repositório dele, para n
   - dê um título e explique no texto o que linhas, cores e símbolos significam, como recomenda o [C4 model](https://c4model.com/diagrams/notation);
   - mostre só o que existe; o que falta vai para o texto ou para as pendências;
   - agrupe os elementos em vez de ligar todos com todos;
-  - não use só a cor para diferenciar algo, e confira os temas claro e escuro;
+  - não use só a cor para diferenciar algo, e confira os temas claro e escuro na página do GitHub, que pode organizar os elementos de um jeito diferente do editor;
   - deixe livre o canto inferior direito, onde o GitHub põe os botões de zoom.
 - **Códigos (`RF01`, `RN01`, `P01`):** não são reaproveitados nem renumerados, para que possam ser citados em issues e PRs.

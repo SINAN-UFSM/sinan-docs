@@ -12,7 +12,7 @@ O diagrama mostra o que cada papel já consegue fazer hoje:
 ---
 title: Casos de uso do SINAN Web
 ---
-flowchart LR
+flowchart RL
     admin(["👤 admin"])
     user(["👤 user"])
 
@@ -20,21 +20,29 @@ flowchart LR
         uc01(["UC01 Entrar e sair"])
     end
     subgraph notificacoes["Notificações"]
+        direction TB
         uc02(["UC02 Registrar"])
         uc03(["UC03 Consultar"])
         uc04(["UC04 Mudar a situação ❓"]):::decidir
+        uc02 ~~~ uc03 ~~~ uc04
     end
     subgraph pacientes["Pacientes"]
+        direction TB
         uc05(["UC05 Consultar"])
         uc06(["UC06 Cadastrar ❓"]):::decidir
+        uc05 ~~~ uc06
     end
     subgraph unidades["Unidades"]
+        direction TB
         uc07(["UC07 Consultar"])
         uc08(["UC08 Cadastrar ❓"]):::decidir
+        uc07 ~~~ uc08
     end
     subgraph acompanhamento["Acompanhamento"]
+        direction TB
         uc10(["UC10 Ver o painel"])
         uc11(["UC11 Ver relatórios ❓"]):::decidir
+        uc10 ~~~ uc11
     end
     subgraph usuarios["Usuários"]
         uc09(["UC09 Cadastrar"])
@@ -46,7 +54,7 @@ flowchart LR
     user --- pacientes
     user --- unidades
     user --- acompanhamento
-    admin ---- usuarios
+    admin --- usuarios
 
     classDef decidir stroke:#d97706,stroke-width:3px,stroke-dasharray:6 4
 ```
