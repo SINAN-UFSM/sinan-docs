@@ -179,3 +179,11 @@ Estas travam trabalho em andamento:
 - **Opções:** exigir aval para mudanças em fichas, permissões e dados de pacientes; ou só para o que estiver nesta página.
 - **Impacto:** evita retrabalho, mas pode atrasar entregas se a resposta demorar.
 - **Decisão:** _pendente_
+
+### P21 Uso em celular e tablet
+
+- **Pergunta:** o sistema será usado só em computador ou também em celular e tablet? Se for usado, em quais tarefas: registrar notificações ou só consultar?
+- **Hoje:** nada foi definido. O frontend tem menu e listagens adaptados a telas pequenas, mas há falhas conhecidas, como o mapa do painel cortado no celular ([issue #171 do frontend](https://github.com/SINAN-UFSM/sinan-frontend/issues/171)). O preenchimento das fichas, que são longas, não foi avaliado no celular.
+- **Opções:** só computador; computador para tudo e celular só para consultas; ou tudo também no celular e no tablet.
+- **Impacto:** desenho e teste de todas as telas, principalmente das fichas, e prioridade das correções para celular.
+- **Decisão:** _pendente_

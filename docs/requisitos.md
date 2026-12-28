@@ -80,3 +80,4 @@ As regras de preenchimento de cada ficha ainda precisam ser conferidas com as fi
 | RNF08 | Tratar dados pessoais de saúde conforme a LGPD | ❔ | [P11](pendencias.md#p11-dados-reais-e-lgpd) |
 | RNF09 | Ter cópia de segurança do banco e recuperação | ❔ | Nada configurado nos repositórios. [P11](pendencias.md#p11-dados-reais-e-lgpd) |
 | RNF10 | Atender a critérios de acessibilidade | ❔ | Nenhum critério definido |
+| RNF11 | Funcionar em celular e tablet | ❔ | Parte das telas já se adapta. [P21](pendencias.md#p21-uso-em-celular-e-tablet) |
