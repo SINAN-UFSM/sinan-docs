@@ -1,6 +1,6 @@
 # Pendências para os preceptores
 
-Decisões que a equipe de desenvolvimento não deve tomar sozinha. "Hoje" descreve o comportamento do código em 27/12/2026, não uma regra aprovada.
+Decisões que a equipe de desenvolvimento não deve tomar sozinha. "Hoje" descreve o comportamento do código em 27/12/2026 (29/12/2026 na P22 e na P23), não uma regra aprovada.
 
 **Para responder:** preencha a linha **Decisão** com a escolha e a data.
 
@@ -9,9 +9,10 @@ Decisões que a equipe de desenvolvimento não deve tomar sozinha. "Hoje" descre
 Estas travam trabalho em andamento:
 
 1. [P01](#p01-perfis-de-acesso) a [P04](#p04-acesso-a-dados-de-outras-unidades): quem pode fazer o quê. Bloqueiam o [PR #150 do frontend](https://github.com/SINAN-UFSM/sinan-frontend/pull/150) e a [issue #18 do backend](https://github.com/SINAN-UFSM/sinan-backend/issues/18).
-2. [P05](#p05-situações-da-notificação): situações da notificação. Bloqueia a integração das notificações com a API.
+2. [P05](#p05-situações-da-notificação): situações da notificação. Bloqueia a integração das notificações com a API e o [PR #195 do frontend](https://github.com/SINAN-UFSM/sinan-frontend/pull/195).
 3. [P06](#p06-conferência-das-fichas), [P07](#p07-agravos-do-escopo), [P17](#p17-respostas-em-branco-e-valores-pré-selecionados) e [P18](#p18-registros-que-não-são-de-um-só-paciente): fichas. Convém resolver antes de criar as tabelas dos demais agravos ([issue #17 do backend](https://github.com/SINAN-UFSM/sinan-backend/issues/17)).
 4. [P11](#p11-dados-reais-e-lgpd): precisa de resposta antes de qualquer uso com dados reais.
+5. [P22](#p22-marcas-oficiais-na-tela-de-login): marcas oficiais no login. Bloqueia o [PR #190 do frontend](https://github.com/SINAN-UFSM/sinan-frontend/pull/190).
 
 ## Acesso
 
@@ -60,7 +61,7 @@ Estas travam trabalho em andamento:
 ### P06 Conferência das fichas
 
 - **Pergunta:** qual versão das fichas oficiais devemos seguir, quem confere as nossas com elas e o que pode ficar de fora?
-- **Hoje:** parte das fichas cita a página do agravo no Portal SINAN, mas os repositórios não guardam as fichas usadas nem a versão delas, e não há registro de conferência. Algumas simplificações já foram feitas: códigos do IBGE e da unidade e o bloco do investigador ficaram de fora de várias fichas; na febre tifoide, duas tabelas viraram texto livre; na tuberculose, falta o acompanhamento.
+- **Hoje:** parte das fichas cita a página do agravo no Portal SINAN, mas os repositórios não guardam as fichas usadas nem a versão delas, e não há registro de conferência. Algumas simplificações já foram feitas: códigos do IBGE e da unidade e o bloco do investigador ficaram de fora de várias fichas; na febre tifoide, duas tabelas viraram texto livre; na tuberculose, falta o acompanhamento. Também há termos com grafia a confirmar, como "pérfuro-cortante", "máculo-papular", "músculo esquelético" e "HbsAg". O [PR #194 do frontend](https://github.com/SINAN-UFSM/sinan-frontend/pull/194) atualiza outros para o acordo ortográfico, como "Cefaléia" para "Cefaleia", o que pode diferir da ficha impressa.
 - **Opções:** os preceptores conferem todas; conferem por prioridade, começando pelos agravos mais frequentes ou sensíveis, como violência; ou indicam um responsável por agravo.
 - **Impacto:** uma ficha errada coleta dados errados, e corrigir fica mais caro depois de criadas as tabelas no banco.
 - **Decisão:** _pendente_
@@ -186,4 +187,20 @@ Estas travam trabalho em andamento:
 - **Hoje:** nada foi definido. O frontend tem menu e listagens adaptados a telas pequenas, mas há falhas conhecidas, como o mapa do painel cortado no celular ([issue #171 do frontend](https://github.com/SINAN-UFSM/sinan-frontend/issues/171)). O preenchimento das fichas, que são longas, não foi avaliado no celular.
 - **Opções:** só computador; computador para tudo e celular só para consultas; ou tudo também no celular e no tablet.
 - **Impacto:** desenho e teste de todas as telas, principalmente das fichas, e prioridade das correções para celular.
+- **Decisão:** _pendente_
+
+### P22 Marcas oficiais na tela de login
+
+- **Pergunta:** o sistema pode exibir as marcas do Ministério da Saúde, do SUS e do Governo Federal na tela de login? Quem autoriza?
+- **Hoje:** a tela mostra uma imagem do Ministério da Saúde quase ilegível, carregada de um site externo. O [PR #190 do frontend](https://github.com/SINAN-UFSM/sinan-frontend/pull/190) a troca pela versão do [manual de identidade visual](https://www.gov.br/saude/pt-br/centrais-de-conteudo/uso-da-marca-do-ms/manual-de-identidade-visual-do-ministerio-da-saude.pdf), que exige as três marcas juntas.
+- **Opções:** usar as três marcas, com autorização; ou retirar a imagem e manter só a logo do projeto.
+- **Impacto:** as marcas podem dar a entender que este é um sistema oficial. A resposta depende da relação com o SINAN oficial ([P10](#p10-relação-com-o-sinan-oficial)).
+- **Decisão:** _pendente_
+
+### P23 Localização das unidades no mapa
+
+- **Pergunta:** o mapa do painel deve mostrar cada unidade, cada município ou só o total por estado? Se for por unidade, de onde vem a localização, e como mostrar as unidades que não a têm?
+- **Hoje:** o cadastro de unidade não pede localização, e a API não a guarda. Só as duas unidades de exemplo têm latitude e longitude. Sem elas, o mapa mostra apenas o total por estado. Se só parte das unidades tem localização, as notificações das outras somem do mapa e da lista; o [PR #189 do frontend](https://github.com/SINAN-UFSM/sinan-frontend/pull/189) passa a listá-las com o aviso "Fora do mapa".
+- **Opções:** manter o total por estado; mostrar por município, a partir da cidade já cadastrada; ou por unidade, com a localização digitada no cadastro ou importada junto com o CNES ([P14](#p14-cadastro-de-unidades)).
+- **Impacto:** cadastro de unidades, banco, API e utilidade do mapa ([P15](#p15-painel-e-relatórios)).
 - **Decisão:** _pendente_
