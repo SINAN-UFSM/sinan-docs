@@ -1,6 +1,6 @@
 # Pendências para os preceptores
 
-Decisões que a equipe de desenvolvimento não deve tomar sozinha. "Hoje" descreve o comportamento do código em 27/12/2026 (29/12/2026 na P22 e na P23), não uma regra aprovada.
+Decisões que a equipe de desenvolvimento não deve tomar sozinha. "Hoje" descreve o comportamento do código em 27/12/2026 (29/12/2026 na P22 e 30/12/2026 na P21 e na P23), não uma regra aprovada.
 
 **Para responder:** preencha a linha **Decisão** com a escolha e a data.
 
@@ -61,7 +61,7 @@ Estas travam trabalho em andamento:
 ### P06 Conferência das fichas
 
 - **Pergunta:** qual versão das fichas oficiais devemos seguir, quem confere as nossas com elas e o que pode ficar de fora?
-- **Hoje:** parte das fichas cita a página do agravo no Portal SINAN, mas os repositórios não guardam as fichas usadas nem a versão delas, e não há registro de conferência. Algumas simplificações já foram feitas: códigos do IBGE e da unidade e o bloco do investigador ficaram de fora de várias fichas; na febre tifoide, duas tabelas viraram texto livre; na tuberculose, falta o acompanhamento. Também há termos com grafia a confirmar, como "pérfuro-cortante", "máculo-papular", "músculo esquelético" e "HbsAg". O [PR #194 do frontend](https://github.com/SINAN-UFSM/sinan-frontend/pull/194) atualiza outros para o acordo ortográfico, como "Cefaléia" para "Cefaleia", o que pode diferir da ficha impressa.
+- **Hoje:** parte das fichas cita a página do agravo no Portal SINAN, mas os repositórios não guardam as fichas usadas nem a versão delas, e não há registro de conferência. Algumas simplificações já foram feitas: códigos do IBGE e da unidade e o bloco do investigador ficaram de fora de várias fichas; na febre tifoide, duas tabelas viraram texto livre; na tuberculose, falta o acompanhamento. Também há termos com grafia a confirmar, como "pérfuro-cortante", "máculo-papular", "músculo esquelético" e "HbsAg". O [PR #194 do frontend](https://github.com/SINAN-UFSM/sinan-frontend/pull/194) atualizou outros para o acordo ortográfico, como "Cefaléia" para "Cefaleia", o que pode diferir da ficha impressa.
 - **Opções:** os preceptores conferem todas; conferem por prioridade, começando pelos agravos mais frequentes ou sensíveis, como violência; ou indicam um responsável por agravo.
 - **Impacto:** uma ficha errada coleta dados errados, e corrigir fica mais caro depois de criadas as tabelas no banco.
 - **Decisão:** _pendente_
@@ -184,7 +184,7 @@ Estas travam trabalho em andamento:
 ### P21 Uso em celular e tablet
 
 - **Pergunta:** o sistema será usado só em computador ou também em celular e tablet? Se for usado, em quais tarefas: registrar notificações ou só consultar?
-- **Hoje:** nada foi definido. O frontend tem menu e listagens adaptados a telas pequenas, mas há falhas conhecidas, como o mapa do painel cortado no celular ([issue #171 do frontend](https://github.com/SINAN-UFSM/sinan-frontend/issues/171)). O preenchimento das fichas, que são longas, não foi avaliado no celular.
+- **Hoje:** nada foi definido. O frontend tem menu, listagens e mapa do painel adaptados a telas pequenas. As fichas cabem na largura do celular, mas são longas, e o preenchimento delas nele não foi avaliado.
 - **Opções:** só computador; computador para tudo e celular só para consultas; ou tudo também no celular e no tablet.
 - **Impacto:** desenho e teste de todas as telas, principalmente das fichas, e prioridade das correções para celular.
 - **Decisão:** _pendente_
@@ -200,7 +200,7 @@ Estas travam trabalho em andamento:
 ### P23 Localização das unidades no mapa
 
 - **Pergunta:** o mapa do painel deve mostrar cada unidade, cada município ou só o total por estado? Se for por unidade, de onde vem a localização, e como mostrar as unidades que não a têm?
-- **Hoje:** o cadastro de unidade não pede localização, e a API não a guarda. Só as duas unidades de exemplo têm latitude e longitude. Sem elas, o mapa mostra apenas o total por estado. Se só parte das unidades tem localização, as notificações das outras somem do mapa e da lista; o [PR #189 do frontend](https://github.com/SINAN-UFSM/sinan-frontend/pull/189) passa a listá-las com o aviso "Fora do mapa".
+- **Hoje:** o cadastro de unidade não pede localização, e a API não a guarda. Só as duas unidades de exemplo têm latitude e longitude. Sem elas, o mapa mostra apenas o total por estado. Se só parte das unidades tem localização, as notificações das outras aparecem só na lista ao lado, com o aviso "Fora do mapa".
 - **Opções:** manter o total por estado; mostrar por município, a partir da cidade já cadastrada; ou por unidade, com a localização digitada no cadastro ou importada junto com o CNES ([P14](#p14-cadastro-de-unidades)).
 - **Impacto:** cadastro de unidades, banco, API e utilidade do mapa ([P15](#p15-painel-e-relatórios)).
 - **Decisão:** _pendente_
