@@ -77,7 +77,7 @@ Estas travam trabalho em andamento:
 ### P17 Respostas em branco e valores pré-selecionados
 
 - **Pergunta:** quando ninguém responde a um campo, ele fica em branco, vira "Ignorado" ou bloqueia o envio? Uma resposta pode já vir marcada?
-- **Hoje:** varia entre as fichas. O envio só exige os campos marcados com `*`, e os demais podem ficar em branco. Em algumas fichas, sintomas já vêm como "Ignorado" e exames como "Não realizado"; em outras, o campo começa vazio e nem sempre há a opção "Ignorado". Na difteria, cada complicação é exigida mesmo quando a resposta é que não houve complicações.
+- **Hoje:** varia entre as fichas. O envio só exige os campos marcados com `*`, e os demais podem ficar em branco. Em algumas fichas, sintomas já vêm como "Ignorado" e exames como "Não realizado"; em outras, o campo começa vazio e nem sempre há a opção "Ignorado". Na difteria, cada complicação é exigida mesmo quando a resposta é que não houve complicações. No acidente por animal peçonhento, ocorre o mesmo com cada manifestação e complicação. Todas as fichas com endereço exigem UF e município de residência, mesmo de quem mora fora do Brasil; o SINAN só os exige de quem mora no país.
 - **Opções:** seguir a obrigatoriedade do dicionário de dados do SINAN; exigir tudo, com "Ignorado" sempre disponível; ou exigir só um conjunto mínimo.
 - **Impacto:** um valor pré-selecionado pode registrar uma resposta que ninguém deu.
 - **Decisão:** _pendente_
