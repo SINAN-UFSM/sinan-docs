@@ -53,7 +53,7 @@ Estas travam trabalho em andamento:
 ### P05 Situações da notificação
 
 - **Pergunta:** por quais etapas uma notificação passa, e quem a leva de uma para outra?
-- **Hoje:** o frontend usa pendente, em análise e resolvida, e deixa escolher qualquer uma já na criação. O painel de exemplo ainda mostra "Rascunho". A API só distingue ativa e excluída ([diagramas](arquitetura.md#situações-da-notificação)).
+- **Hoje:** o frontend usa pendente, em análise e resolvida, e deixa escolher qualquer uma já na criação. O painel de exemplo ainda mostra "Rascunho". A API só distingue ativa e excluída ([diagramas](arquitetura.md#situações-da-notificação)). Uma notificação pode ser marcada como resolvida sem classificação final nem data de encerramento.
 - **Opções:** adotar as três etapas do frontend; seguir as do SINAN oficial; ou não ter etapas.
 - **Impacto:** banco, API, painel e relatórios.
 - **Decisão:** _pendente_
@@ -77,7 +77,7 @@ Estas travam trabalho em andamento:
 ### P17 Respostas em branco e valores pré-selecionados
 
 - **Pergunta:** quando ninguém responde a um campo, ele fica em branco, vira "Ignorado" ou bloqueia o envio? Uma resposta pode já vir marcada?
-- **Hoje:** varia entre as fichas. O envio só exige os campos marcados com `*`, e os demais podem ficar em branco. Em algumas fichas, sintomas já vêm como "Ignorado" e exames como "Não realizado"; em outras, o campo começa vazio e nem sempre há a opção "Ignorado". Na difteria, cada complicação é exigida mesmo quando a resposta é que não houve complicações. No acidente por animal peçonhento, ocorre o mesmo com cada manifestação e complicação. Todas as fichas com endereço exigem UF e município de residência, mesmo de quem mora fora do Brasil; o SINAN só os exige de quem mora no país.
+- **Hoje:** varia entre as fichas. O envio só exige os campos marcados com `*`, e os demais podem ficar em branco. Em algumas fichas, sintomas já vêm como "Ignorado" e exames como "Não realizado"; em outras, o campo começa vazio e nem sempre há a opção "Ignorado". No acidente por animal peçonhento, cada manifestação e complicação é exigida mesmo quando a resposta é que não houve nenhuma. Em meningite, leptospirose, Chagas e difteria, sintomas e antecedentes que o dicionário do SINAN trata como essenciais (que não impedem o envio) são exigidos, com a opção "Ignorado". Todas as fichas com endereço exigem UF e município de residência, mesmo de quem mora fora do Brasil; o SINAN só os exige de quem mora no país.
 - **Opções:** seguir a obrigatoriedade do dicionário de dados do SINAN; exigir tudo, com "Ignorado" sempre disponível; ou exigir só um conjunto mínimo.
 - **Impacto:** um valor pré-selecionado pode registrar uma resposta que ninguém deu.
 - **Decisão:** _pendente_
