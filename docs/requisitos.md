@@ -1,6 +1,6 @@
 # Requisitos
 
-Levantados a partir do código da `main` dos dois repositórios em 27/12/2026 (frontend `5db5c1e`, backend `bb58b57`). **Nenhum foi validado pelos preceptores ainda.**
+Levantados a partir do código da `main` dos dois repositórios em 27/12/2026 (frontend `5db5c1e`, backend `bb58b57`). O RF08 e o RF10 foram atualizados depois, com o [PR #271 do frontend](https://github.com/SINAN-UFSM/sinan-frontend/pull/271). **Nenhum foi validado pelos preceptores ainda.**
 
 | Situação | Significado |
 |---|---|
@@ -26,9 +26,9 @@ Levantados a partir do código da `main` dos dois repositórios em 27/12/2026 (f
 | Código | O sistema deve permitir | Situação | Observações |
 |---|---|---|---|
 | RF07 | Listar, consultar e cadastrar unidades | ✅ | [P14](pendencias.md#p14-cadastro-de-unidades) |
-| RF08 | Editar e desativar unidades | 🟡 | Só na API, sem tela |
+| RF08 | Editar e desativar unidades | ✅ | Na interface, só `admin`. Não há como reativar ([UC13](casos-de-uso.md#uc13-editar-ou-desativar-unidade)) |
 | RF09 | Listar, buscar, consultar e cadastrar pacientes | ✅ | [P08](pendencias.md#p08-paciente-sem-cpf-ou-cartão-sus) |
-| RF10 | Editar e desativar pacientes | 🟡 | Só na API, sem tela |
+| RF10 | Editar e desativar pacientes | ✅ | Na interface, só `admin`. Não há como reativar ([UC12](casos-de-uso.md#uc12-editar-ou-desativar-paciente)) |
 
 ### Notificações
 

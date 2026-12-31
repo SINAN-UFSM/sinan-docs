@@ -5,7 +5,7 @@
 O diagrama mostra o que cada papel já consegue fazer hoje:
 
 - **Linha:** o papel tem acesso a todos os casos do grupo.
-- **Seta "herda":** o `admin` pode tudo o que o `user` pode, além de cadastrar usuários.
+- **Seta "herda":** o `admin` pode tudo o que o `user` pode, além de cadastrar usuários e de editar e desativar pacientes e unidades.
 - **❓ e borda tracejada:** o `user` tem o acesso, mas falta os preceptores decidirem se deve mantê-lo.
 
 ```mermaid
@@ -47,6 +47,12 @@ flowchart RL
     subgraph usuarios["Usuários"]
         uc09(["UC09 Cadastrar"])
     end
+    subgraph manutencao["Editar e desativar"]
+        direction TB
+        uc12(["UC12 Pacientes"])
+        uc13(["UC13 Unidades"])
+        uc12 ~~~ uc13
+    end
 
     admin -->|herda| user
     user --- acesso
@@ -54,7 +60,8 @@ flowchart RL
     user --- pacientes
     user --- unidades
     user --- acompanhamento
-    admin --- usuarios
+    admin ---- usuarios
+    admin ---- manutencao
 
     classDef decidir stroke:#d97706,stroke-width:3px,stroke-dasharray:6 4
 ```
@@ -120,3 +127,22 @@ A seguir, os casos que têm regras próprias. As consultas (UC03, UC05, UC07, UC
   1. Informa nome, e-mail, senha, papel e unidade.
   2. O sistema cria a conta. A senha precisa ser repassada à pessoa por fora do sistema.
 - **Se algo falha:** um e-mail já usado ou uma senha fraca (RN09) é recusado, com a explicação na tela.
+
+## UC12 Editar ou desativar paciente
+
+- **Quem:** só `admin` na interface. A API ainda aceita as duas ações de qualquer usuário logado ([sinan-backend#18](https://github.com/SINAN-UFSM/sinan-backend/issues/18)).
+- **Fluxo:**
+  1. Abre o paciente.
+  2. Para editar, altera os dados do cadastro e salva. As notificações já registradas não mudam (RN02).
+  3. Para desativar, confirma em um aviso. O paciente sai da lista e da busca e deixa de ser oferecido em novas notificações. As já registradas são mantidas.
+- **Se algo falha:** um CPF ou cartão SUS de outro paciente é recusado, mas a API ainda responde com um erro genérico ([sinan-backend#28](https://github.com/SINAN-UFSM/sinan-backend/issues/28)).
+- **Limitação atual:** não há como reativar o paciente nem cadastrar outro com o mesmo CPF ou cartão SUS. Pelo endereço direto, a página dele ainda abre, sem indicar que está inativo.
+
+## UC13 Editar ou desativar unidade
+
+- **Quem:** só `admin` na interface, com a mesma ressalva do UC12 sobre a API.
+- **Fluxo:**
+  1. Abre a unidade.
+  2. Para editar, altera nome, cidade ou estado e salva.
+  3. Para desativar, confirma em um aviso. A unidade continua na lista, como inativa, e deixa de ser oferecida em novas notificações e no cadastro de usuários. As notificações já registradas são mantidas.
+- **Limitação atual:** não há como reativar a unidade.
