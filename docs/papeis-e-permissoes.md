@@ -5,7 +5,7 @@ O sistema tem dois papéis, `admin` e `user`, e cada usuário pertence a uma uni
 ## Resumo
 
 - O `admin` pode fazer tudo.
-- O frontend tem uma lista de permissões do `user`, criada pela equipe de desenvolvimento, mas a `main` só a aplica ao cadastro de usuários. O [PR #150](https://github.com/SINAN-UFSM/sinan-frontend/pull/150), aberto, aplica o restante e aguarda a decisão.
+- O frontend tem uma lista de permissões do `user`, criada pela equipe de desenvolvimento, mas a `main` só a aplica ao cadastro de usuários e à edição e desativação de pacientes e unidades. O [PR #150](https://github.com/SINAN-UFSM/sinan-frontend/pull/150), aberto, aplica o restante e aguarda a decisão.
 - A API só verifica o papel nas rotas de usuários. Nas demais, basta estar logado ([sinan-backend#18](https://github.com/SINAN-UFSM/sinan-backend/issues/18)).
 - Nenhum dos dois restringe dados por unidade.
 
@@ -25,10 +25,10 @@ O sistema tem dois papéis, `admin` e `user`, e cada usuário pertence a uma uni
 | Listar e consultar pacientes | Sim | Sim | Sim |
 | Cadastrar paciente pela tela de pacientes | Sim | **Não** | Sim |
 | Cadastrar paciente durante a notificação | Sim | **Indefinido** | Sim |
-| Editar ou desativar paciente | Sem tela | Não | Sim |
+| Editar ou desativar paciente | Não | Não | Sim |
 | Listar e consultar unidades | Sim | Sim | Sim |
 | Cadastrar unidade | Sim | **Não** | Sim |
-| Editar ou desativar unidade | Sem tela | Não | Sim |
+| Editar ou desativar unidade | Não | Não | Sim |
 | Cadastrar usuário | Não | Não | Não |
 | Alterar o próprio e-mail e senha | Sem tela | Não prevista | Sim |
 | Excluir a própria conta | Sem tela | Não prevista | Sim |

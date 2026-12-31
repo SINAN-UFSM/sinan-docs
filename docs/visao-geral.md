@@ -17,7 +17,7 @@ Este objetivo foi deduzido do código e dos READMEs. Não há proposta, ata ou t
 **Já existe, no todo ou em parte:**
 
 - login e cadastro de usuários por um administrador;
-- cadastro e consulta de unidades de saúde e de pacientes;
+- cadastro, consulta, edição e desativação de unidades de saúde e de pacientes;
 - formulários de notificação para 55 fichas;
 - painel e relatórios, por enquanto só com dados de exemplo.
 
