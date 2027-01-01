@@ -79,7 +79,7 @@ A seguir, os casos que têm regras próprias. As consultas (UC03, UC05, UC07, UC
   2. O sistema abre a página que ela tentava acessar ou o painel.
   3. Ao sair, a sessão é apagada do navegador na hora, e o sistema pede à API que cancele a renovação.
 - **Se algo falha:** com e-mail ou senha errados, o sistema mostra um erro sem dizer qual dos dois está incorreto.
-- **Limitação atual:** a saída não espera a resposta da API. Se o pedido falhar, a renovação continua válida no servidor e ninguém é avisado. Mesmo quando dá certo, o token de acesso já emitido vale até expirar, em no máximo 15 minutos.
+- **Limitação atual:** a saída não espera a resposta da API. Se o pedido falhar, o sistema tenta mais duas vezes e, sem confirmação, avisa na tela de login que a sessão pode continuar ativa no servidor. Mesmo quando dá certo, o token de acesso já emitido vale até expirar, em no máximo 15 minutos.
 - **Em aberto:** duração da sessão ([P19](pendencias.md#p19-sessão-govbr-e-termos-de-uso)) e recuperação de senha ([P13](pendencias.md#p13-ciclo-de-vida-dos-usuários)).
 
 ## UC02 Registrar notificação
@@ -90,12 +90,12 @@ A seguir, os casos que têm regras próprias. As consultas (UC03, UC05, UC07, UC
   1. Busca um paciente cadastrado ou preenche os dados de um novo (UC06).
   2. Escolhe a unidade notificadora, o agravo e a situação inicial.
   3. Informa a data da notificação, que já vem com o dia atual, e a data da ocorrência.
-  4. Preenche a ficha do agravo. Nome, CPF, nascimento e cartão SUS são copiados do paciente quando a ficha tem esses campos.
+  4. Preenche a ficha do agravo. Nome, CPF, nascimento e cartão SUS são copiados do paciente quando a ficha tem esses campos. Em parte das fichas, a data da notificação e o nome, a UF e o município da unidade também já vêm preenchidos. Tudo isso pode ser alterado na ficha.
   5. Envia. O sistema confere os campos obrigatórios e registra a notificação.
-- **Se algo falha:** o sistema aponta os campos com problema e mantém o que foi preenchido.
+- **Se algo falha:** o sistema aponta os campos com problema e mantém o que foi preenchido. Se a pessoa tenta sair com a ficha preenchida em parte, ele pede confirmação.
 - **Depois:** a notificação guarda uma cópia dos dados do paciente (RN02).
 - **Limitação atual:** o fluxo completo só funciona com dados de exemplo (RF11).
-- **Em aberto:** [P02](pendencias.md#p02-cadastro-de-paciente-durante-a-notificação), [P04](pendencias.md#p04-acesso-a-dados-de-outras-unidades), [P05](pendencias.md#p05-situações-da-notificação), [P06](pendencias.md#p06-conferência-das-fichas), [P17](pendencias.md#p17-respostas-em-branco-e-valores-pré-selecionados) e [P18](pendencias.md#p18-registros-que-não-são-de-um-só-paciente).
+- **Em aberto:** [P02](pendencias.md#p02-cadastro-de-paciente-durante-a-notificação), [P04](pendencias.md#p04-acesso-a-dados-de-outras-unidades), [P05](pendencias.md#p05-situações-da-notificação), [P06](pendencias.md#p06-conferência-das-fichas), [P09](pendencias.md#p09-dados-do-cadastro-de-paciente), [P17](pendencias.md#p17-respostas-em-branco-e-valores-pré-selecionados) e [P18](pendencias.md#p18-registros-que-não-são-de-um-só-paciente).
 
 ## UC04 Mudar a situação da notificação
 

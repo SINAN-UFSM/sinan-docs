@@ -1,6 +1,6 @@
 # Requisitos
 
-Levantados a partir do código da `main` dos dois repositórios em 27/12/2026 (frontend `5db5c1e`, backend `bb58b57`). O RF08 e o RF10 foram atualizados depois, com o [PR #271 do frontend](https://github.com/SINAN-UFSM/sinan-frontend/pull/271). **Nenhum foi validado pelos preceptores ainda.**
+Levantados a partir do código da `main` dos dois repositórios em 27/12/2026 e revisados em 01/01/2027 (frontend `b1cdcdb`, backend `bb58b57`). **Nenhum foi validado pelos preceptores ainda.**
 
 | Situação | Significado |
 |---|---|
@@ -15,7 +15,7 @@ Levantados a partir do código da `main` dos dois repositórios em 27/12/2026 (f
 | Código | O sistema deve permitir | Situação | Observações |
 |---|---|---|---|
 | RF01 | Entrar com e-mail e senha | ✅ | |
-| RF02 | Manter a sessão ativa durante o uso e sair | 🟡 | A renovação é automática. A saída apaga a sessão no navegador, mas não garante o cancelamento no servidor ([UC01](casos-de-uso.md#uc01-entrar-e-sair)) |
+| RF02 | Manter a sessão ativa durante o uso e sair | 🟡 | A renovação é automática. A saída apaga a sessão no navegador e tenta cancelá-la no servidor, com aviso se não conseguir confirmar ([UC01](casos-de-uso.md#uc01-entrar-e-sair)) |
 | RF03 | Cadastrar usuários, com papel e unidade | ✅ | Só `admin` |
 | RF04 | Editar e excluir usuários | 🟡 | Só na API, sem tela. [P13](pendencias.md#p13-ciclo-de-vida-dos-usuários) |
 | RF05 | Listar usuários | ❔ | Não há tela nem endpoint |
@@ -27,7 +27,7 @@ Levantados a partir do código da `main` dos dois repositórios em 27/12/2026 (f
 |---|---|---|---|
 | RF07 | Listar, consultar e cadastrar unidades | ✅ | [P14](pendencias.md#p14-cadastro-de-unidades) |
 | RF08 | Editar e desativar unidades | ✅ | Na interface, só `admin`. Não há como reativar ([UC13](casos-de-uso.md#uc13-editar-ou-desativar-unidade)) |
-| RF09 | Listar, buscar, consultar e cadastrar pacientes | ✅ | [P08](pendencias.md#p08-paciente-sem-cpf-ou-cartão-sus) |
+| RF09 | Listar, buscar, consultar e cadastrar pacientes | ✅ | A busca só existe no formulário de notificação; a lista de pacientes não tem. Com a API, ela diferencia acentos ([sinan-backend#27](https://github.com/SINAN-UFSM/sinan-backend/issues/27)). [P08](pendencias.md#p08-paciente-sem-cpf-ou-cartão-sus) |
 | RF10 | Editar e desativar pacientes | ✅ | Na interface, só `admin`. Não há como reativar ([UC12](casos-de-uso.md#uc12-editar-ou-desativar-paciente)) |
 
 ### Notificações
@@ -38,7 +38,7 @@ Levantados a partir do código da `main` dos dois repositórios em 27/12/2026 (f
 | RF12 | Cadastrar um paciente durante a notificação | 🟡 | O paciente é gravado, mas o envio da notificação falha com a API real. [P02](pendencias.md#p02-cadastro-de-paciente-durante-a-notificação) |
 | RF13 | Listar e consultar notificações | 🟡 | A API lista e filtra; as telas ainda não seguem o formato dela |
 | RF14 | Mudar a situação de uma notificação | 🟡 | Só com dados de exemplo. [P05](pendencias.md#p05-situações-da-notificação) |
-| RF15 | Editar e excluir notificações | 🟡 | Só na API, sem tela. [P03](pendencias.md#p03-edição-e-exclusão-de-notificações) |
+| RF15 | Editar e excluir notificações | 🟡 | Só na API, sem tela. Nela, alterar os campos da ficha falha ([sinan-backend#23](https://github.com/SINAN-UFSM/sinan-backend/issues/23)). [P03](pendencias.md#p03-edição-e-exclusão-de-notificações) |
 
 ### Acompanhamento
 
@@ -57,12 +57,13 @@ Levantados a partir do código da `main` dos dois repositórios em 27/12/2026 (f
 | RN02 | A notificação guarda uma cópia dos dados do paciente feita na criação; editar o cadastro depois não a altera | API |
 | RN03 | O agravo de uma notificação não pode ser trocado depois da criação | API |
 | RN04 | O cadastro de paciente exige nome, CPF, cartão SUS, data e cidade de nascimento, telefone, gênero, raça/cor, escolaridade e endereço | Frontend e API |
-| RN05 | CPF e cartão SUS precisam ser válidos e não podem se repetir | API |
-| RN06 | A data de nascimento não pode ser futura nem ter mais de 120 anos | API |
+| RN05 | CPF e cartão SUS precisam ser válidos e não podem se repetir entre pacientes | Frontend (validade) e API |
+| RN06 | A data de nascimento não pode ser futura nem ter mais de 120 anos | Frontend e API |
 | RN07 | Campos da ficha podem se tornar obrigatórios conforme outra resposta, como a data do óbito | Frontend. A API só tem uma regra desse tipo: no botulismo, a data da internação quando houve hospitalização |
 | RN08 | Só `admin` cadastra usuários e altera nome, papel ou unidade de alguém | Frontend (cadastro) e API |
 | RN09 | A senha tem ao menos 8 caracteres, com maiúscula, minúscula, número e símbolo | Frontend e API |
 | RN10 | Excluir unidade, paciente ou notificação apenas a desativa; excluir usuário apaga o registro | API |
+| RN11 | As datas da notificação e da ocorrência não podem ser futuras, e a ocorrência não pode ser posterior à notificação | Frontend |
 
 As regras de preenchimento de cada ficha ainda precisam ser conferidas com as fichas oficiais ([P06](pendencias.md#p06-conferência-das-fichas) e [P17](pendencias.md#p17-respostas-em-branco-e-valores-pré-selecionados)).
 
