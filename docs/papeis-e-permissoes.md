@@ -21,7 +21,7 @@ O sistema tem dois papéis, `admin` e `user`, e cada usuário pertence a uma uni
 | Listar e consultar notificações | Sim | Sim | Sim |
 | Registrar notificação | Sim | Sim | Sim |
 | Mudar a situação da notificação | Sim | **Não** | Sim |
-| Editar ou excluir notificação | Sem tela | Não prevista | Sim |
+| Editar ou excluir notificação | Sem tela | Não prevista | Sim, mas editar as respostas da ficha falha ([sinan-backend#23](https://github.com/SINAN-UFSM/sinan-backend/issues/23)) |
 | Listar e consultar pacientes | Sim | Sim | Sim |
 | Cadastrar paciente pela tela de pacientes | Sim | **Não** | Sim |
 | Cadastrar paciente durante a notificação | Sim | **Indefinido** | Sim |

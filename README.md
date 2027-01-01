@@ -4,7 +4,7 @@
 
 O SINAN Web é uma reimplementação web do Sistema de Informação de Agravos de Notificação (SINAN), desenvolvida na UFSM. Este repositório reúne o que vale para o projeto inteiro: escopo, requisitos, papéis, casos de uso e arquitetura.
 
-> **Primeira versão, ainda não validada pelos preceptores.** Ela descreve o que o código fazia em 27/12/2026. O fato de algo estar implementado não significa que tenha sido aprovado. O que falta decidir está em [Pendências](docs/pendencias.md).
+> **Primeira versão, ainda não validada pelos preceptores.** Ela descreve o que o código fazia em 01/01/2027. O fato de algo estar implementado não significa que tenha sido aprovado. O que falta decidir está em [Pendências](docs/pendencias.md).
 
 ## Por onde começar
 

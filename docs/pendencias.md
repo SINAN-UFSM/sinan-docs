@@ -1,6 +1,6 @@
 # Pendências para os preceptores
 
-Decisões que a equipe de desenvolvimento não deve tomar sozinha. "Hoje" descreve o comportamento do código em 27/12/2026 (29/12/2026 na P22 e 30/12/2026 na P21 e na P23), não uma regra aprovada.
+Decisões que a equipe de desenvolvimento não deve tomar sozinha. "Hoje" descreve o comportamento do código em 01/01/2027, não uma regra aprovada.
 
 **Para responder:** preencha a linha **Decisão** com a escolha e a data.
 
@@ -35,7 +35,7 @@ Estas travam trabalho em andamento:
 ### P03 Edição e exclusão de notificações
 
 - **Pergunta:** depois de enviada, quem pode corrigir uma notificação, mudar a situação dela ou excluí-la? Até quando?
-- **Hoje:** não há tela para editar nem excluir, mas a API aceita as duas ações de qualquer usuário logado. Os dados do paciente copiados para a notificação não podem ser corrigidos.
+- **Hoje:** não há tela para editar nem excluir, mas a API aceita as duas ações de qualquer usuário logado, embora um erro ainda impeça a correção das respostas da ficha ([issue #23 do backend](https://github.com/SINAN-UFSM/sinan-backend/issues/23)). Os dados do paciente copiados para a notificação não podem ser corrigidos.
 - **Opções:** só o autor; qualquer pessoa da unidade; só `admin`; ou conforme a situação da notificação.
 - **Impacto:** exige registrar o autor, o que o sistema ainda não faz ([P12](#p12-registro-de-autoria-e-acesso)).
 - **Decisão:** _pendente_
@@ -53,7 +53,7 @@ Estas travam trabalho em andamento:
 ### P05 Situações da notificação
 
 - **Pergunta:** por quais etapas uma notificação passa, e quem a leva de uma para outra?
-- **Hoje:** o frontend usa pendente, em análise e resolvida, e deixa escolher qualquer uma já na criação. O painel de exemplo ainda mostra "Rascunho". A API só distingue ativa e excluída ([diagramas](arquitetura.md#situações-da-notificação)). Uma notificação pode ser marcada como resolvida sem classificação final nem data de encerramento.
+- **Hoje:** o frontend usa pendente, em análise e resolvida, e deixa escolher qualquer uma já na criação. O painel de exemplo usa outros nomes: "Rascunho", "Enviadas" e "Concluídas". A API só distingue ativa e excluída ([diagramas](arquitetura.md#situações-da-notificação)). Uma notificação pode ser marcada como resolvida sem classificação final nem data de encerramento.
 - **Opções:** adotar as três etapas do frontend; seguir as do SINAN oficial; ou não ter etapas.
 - **Impacto:** banco, API, painel e relatórios.
 - **Decisão:** _pendente_
@@ -61,7 +61,7 @@ Estas travam trabalho em andamento:
 ### P06 Conferência das fichas
 
 - **Pergunta:** qual versão das fichas oficiais devemos seguir, quem confere as nossas com elas e o que pode ficar de fora?
-- **Hoje:** parte das fichas cita a página do agravo no Portal SINAN, mas os repositórios não guardam as fichas usadas nem a versão delas, e não há registro de conferência. Algumas simplificações já foram feitas: códigos do IBGE e da unidade e o bloco do investigador ficaram de fora de várias fichas; na febre tifoide, duas tabelas viraram texto livre; na tuberculose, falta o acompanhamento. Também há termos com grafia a confirmar, como "pérfuro-cortante", "máculo-papular", "músculo esquelético" e "HbsAg". O [PR #194 do frontend](https://github.com/SINAN-UFSM/sinan-frontend/pull/194) atualizou outros para o acordo ortográfico, como "Cefaléia" para "Cefaleia", o que pode diferir da ficha impressa.
+- **Hoje:** os repositórios não guardam as fichas oficiais usadas nem a versão delas, e não há registro de conferência completa de nenhuma. Em algumas, a equipe de desenvolvimento comparou parte dos campos e das opções com os dicionários de dados e instrutivos do SINAN. Algumas simplificações já foram feitas: códigos do IBGE e da unidade e o bloco do investigador ficaram de fora de várias fichas; na febre tifoide, duas tabelas viraram texto livre; na tuberculose, falta o acompanhamento. Também há termos com grafia a confirmar, como "pérfuro-cortante", "máculo-papular", "músculo esquelético" e "HbsAg". O [PR #194 do frontend](https://github.com/SINAN-UFSM/sinan-frontend/pull/194) atualizou outros para o acordo ortográfico, como "Cefaléia" para "Cefaleia", o que pode diferir da ficha impressa.
 - **Opções:** os preceptores conferem todas; conferem por prioridade, começando pelos agravos mais frequentes ou sensíveis, como violência; ou indicam um responsável por agravo.
 - **Impacto:** uma ficha errada coleta dados errados, e corrigir fica mais caro depois de criadas as tabelas no banco.
 - **Decisão:** _pendente_
@@ -77,7 +77,7 @@ Estas travam trabalho em andamento:
 ### P17 Respostas em branco e valores pré-selecionados
 
 - **Pergunta:** quando ninguém responde a um campo, ele fica em branco, vira "Ignorado" ou bloqueia o envio? Uma resposta pode já vir marcada?
-- **Hoje:** varia entre as fichas. O envio só exige os campos marcados com `*`, e os demais podem ficar em branco. Em algumas fichas, sintomas já vêm como "Ignorado" e exames como "Não realizado"; em outras, o campo começa vazio e nem sempre há a opção "Ignorado". No acidente por animal peçonhento, cada manifestação e complicação é exigida mesmo quando a resposta é que não houve nenhuma. Em meningite, leptospirose, Chagas e difteria, sintomas e antecedentes que o dicionário do SINAN trata como essenciais (que não impedem o envio) são exigidos, com a opção "Ignorado". Todas as fichas com endereço exigem UF e município de residência, mesmo de quem mora fora do Brasil; o SINAN só os exige de quem mora no país.
+- **Hoje:** varia entre as fichas. O envio só exige os campos marcados com `*`, e os demais podem ficar em branco. Em algumas fichas, sintomas já vêm como "Ignorado" e exames como "Não realizado"; em outras, o campo começa vazio e nem sempre há a opção "Ignorado". No acidente por animal peçonhento, cada manifestação e complicação é exigida mesmo quando a resposta é que não houve nenhuma. Em meningite, leptospirose, Chagas e difteria, sintomas e antecedentes que o dicionário do SINAN trata como essenciais (que não impedem o envio) são exigidos, com a opção "Ignorado". A ficha de violência exige 97 dos 141 campos, quase todos com essa opção. Todas as fichas com endereço exigem UF e município de residência, mesmo de quem mora fora do Brasil; o SINAN só os exige de quem mora no país.
 - **Opções:** seguir a obrigatoriedade do dicionário de dados do SINAN; exigir tudo, com "Ignorado" sempre disponível; ou exigir só um conjunto mínimo.
 - **Impacto:** um valor pré-selecionado pode registrar uma resposta que ninguém deu.
 - **Decisão:** _pendente_
@@ -103,7 +103,7 @@ Estas travam trabalho em andamento:
 ### P09 Dados do cadastro de paciente
 
 - **Pergunta:** os campos e opções do cadastro atendem ao que as fichas pedem? A ficha pode ter dados diferentes do cadastro?
-- **Hoje:** o gênero é feminino, masculino ou outro, sem "ignorado"; o endereço é um único texto; nome da mãe, município e bairro não fazem parte do cadastro e são digitados de novo em cada ficha. Nome, CPF, nascimento e cartão SUS são copiados para a ficha, mas podem ser alterados nela sem mudar o cadastro. Se a pessoa altera o nome e depois escolhe outro paciente, a alteração é mantida: a ficha fica com o nome de um e o CPF do outro.
+- **Hoje:** o gênero é feminino, masculino ou outro, sem "ignorado"; o endereço é um único texto; nome da mãe, município e bairro não fazem parte do cadastro e são digitados de novo em cada ficha. Nome, CPF, nascimento e cartão SUS são copiados para a ficha, mas podem ser alterados nela sem mudar o cadastro. Sexo, raça/cor, escolaridade e telefone não são copiados, e a ficha pode ficar diferente do cadastro. Se a pessoa altera o nome e depois escolhe outro paciente, a alteração é mantida: a ficha fica com o nome de um e o CPF do outro.
 - **Opções:** para os campos, seguir o bloco de identificação das fichas oficiais ou manter o cadastro simples. Para as alterações na ficha, não permitir, permitir e descartar ao trocar de paciente, ou manter como está.
 - **Impacto:** cadastro de pacientes, relatórios por região e risco de misturar dados de duas pessoas.
 - **Decisão:** _pendente_
